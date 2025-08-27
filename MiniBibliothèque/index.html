@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Bibliothèque</title>
+        <link rel="stylesheet" href="styles.css">
+       
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Mini-Bibliothèque</h1>
+                <p>Recherche en direct, filtre par genre, tri, statistiques et ajout de livres</p>
+            </header>
+
+            <div class="toolbar">
+                <input id="recherche" type="text" placeholder="Rechercher (titre ou auteur)" />
+
+                <select id="filtre-genre"></select> <!-- Options ajoutées JS-->
+                <select id="tri">
+                    <option value="titre-az">Titre | A→Z</option>
+                    <option value="auteur-az">Auteur | A→Z</option>
+                    <option value="annee-desc">Année | Récent→Ancien</option>
+                    <option value="pages-asc">Pages | Croissant</option>
+                    <option value="note-desc">Note | 5→1</option>
+                </select>
+
+                <button id="reset" type="button">Réinitialiser</button>
+            </div>
+
+            <div class="stats">
+                <div><strong id="stat-total">0</strong> Livres affichés</div>
+                <div> ※ Moyennes Pages : <strong id="stat-pages">0</strong></div>
+                <div> ※ Moyenne notes : <strong id="stat-notes">0</strong>/ 5</div>
+            </div>
+
+           <!-- Liste livres ajoutée en JS -->
+            <section id="liste" class="form"></section>
+
+            <!-- BONUS -->
+            <form id="form-ajout" class="form" novalidate>
+                <h2>Ajouter un livre</h2>
+                <div class="form-grid">
+                    <label>
+                        Titre *
+                        <input name="titre" type="text" required />
+                    </label>
+                    <label>
+                        Auteur *
+                        <input name="auteur" type="text" required />
+                    </label>
+                    <label>
+                        Genre *
+                        <input name="genre" type="text" required list="genres-list" />
+                    </label>
+                    <label>
+                        Pages *
+                        <input name="pages" type="number" min="1" required />
+                    </label>
+                    <label>
+                        Année *
+                        <input name="annee" type="number" min="1" max="2025" required />
+                    </label>
+                    <label>
+                        Note (1→5) *
+                        <input name="note" type="number"min=1 max="5" required />
+                    </label>
+                    
+                </div>
+                <div class="actions">
+                    <button id="reset" type="submit">Ajouter</button>
+                    <button id="reset" type="reset">Vider</button>
+                </div>
+                <p id="form-erreur" class="erreur" style="display:none;"></p>
+            </form>
+        </div>
+
+         <!-- scirp à la fin pour affichage correct-->
+        <script src="script.js" defer></script>
+    </body>
+</html>

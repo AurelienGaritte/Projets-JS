@@ -1,0 +1,51 @@
+/* reset de base */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+
+
+/* cont */
+.container { max-width: 960px; margin: 20px auto; padding: 0 12px; }
+header h1 { margin: 0 0 6px; }
+header p { margin: 0 0 16px; color: #555; }
+
+
+/* toolbar avec flex pour passer la ligne */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.toolbar input, .toolbar select, .toolbar button {
+padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+}
+.toolbar button { cursor: pointer; }
+
+
+/* stats */
+.stats { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0; font-size: 14px; color: #333; }
+.stats strong { color: #000; }
+
+
+/* cartes en grille */
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 10px;
+}
+.livre { border: 1px solid #ddd; border-radius: 8px; padding: 10px; background: #fff; }
+.livre h3 { margin: 0 0 6px; font-size: 16px; }
+.livre .auteur { color: #555; margin-bottom: 6px; }
+.livre .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.tag { font-size: 12px; padding: 2px 6px; border: 1px solid #ddd; border-radius: 999px; background: #f7f7f7; }
+.meta { font-size: 13px; color: #555; }
+.note { font-size: 14px; color: #b8860b; }
+
+
+/* form */
+.form { margin-top: 18px; padding-top: 8px; border-top: 1px solid #eee; }
+.form h2 { margin: 0 0 10px; font-size: 18px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.form-grid label { display: flex; flex-direction: column; font-size: 14px; }
+.form-grid input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
+.actions { display: flex; gap: 8px; margin-top: 8px; }
+.erreur { color: #b00020; margin-top: 6px; }
+
+
+/* Pour les mobiles */
+@media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
